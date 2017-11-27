@@ -156,7 +156,7 @@ Before proceeding I highly recommend that you test your web server
 and confirm that it works with PHP and cUrl. To do that create a simple file with
 just the following in it:<br/>
 <blockquote><pre>
-    &lt;&quest;php 
+    &lt;?php 
     phpinfo();
 </pre></blockquote>
 Save this file to phpinfo.php and upload it to your server. Open a browser
@@ -243,7 +243,7 @@ You will find that information in the SmartThings IDE as described
 in the previous section. The clientinfo.php file will look like this:
 
 <blockquote><pre>
-&lt;&quest;php
+&lt;?php
 define('CLIENT_ID', 'a1b23aa1-a123-123a-b12c-12345abc1234');
 define('CLIENT_SECRET', 'a123456a-bc12-1212-123a-a12312312312');
 define('ST_WEB','https://graph.api.smartthings.com');
