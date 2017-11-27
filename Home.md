@@ -158,7 +158,7 @@ just the following in it:<br/>
 <blockquote><pre>
 <&quest;php 
 phpinfo();
-</blockquote>
+</pre></blockquote>
 Save this file to phpinfo.php and upload it to your server. Open a browser
 and point it to this file. For example, let's assume you are using a
 rPi on static IP address 192.168.1.50 and your HP is installed in /housepanel
