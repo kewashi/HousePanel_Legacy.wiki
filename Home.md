@@ -1,14 +1,18 @@
 <html>
-<body>
+    <head>
+        <title>House Panel Wiki</title>
+        <link rel="stylesheet" type="text/css" href="doc.css">        
+    </head>
 
-<center>
+    <body>
+<div class="center">
     <h1>House Panel</h1>
-    <p>House Panel web service PHP application for SmartThings</p>
-    <p><i>author: Ken Washington  (c) 2017</i></p>
-</center>
+    <p>House Panel web service PHP application for SmartThings<br/>
+<i>author: Ken Washington  (c) 2017</i></p>
+</div>
 
-<h2>HousePanel Installation Wiki</h2>
-<h3>Introduction</h3>
+        <div>
+<h1>Introduction</h1>
 House Panel (HP) is the highly customizable SmartThings web application for accessing and
 controlling a SmartThings equipped smart home from a Tablet, Computer, or even Smart Phone.
 HP is designed to give the user full control over the look and feel of their panel controller.
@@ -25,7 +29,7 @@ json strings of status about your home to any other web application. This advanc
 feature is mostly for developers and can be safely ignored, but if you are a developer
 then you should read the final section of this Wiki on Advanced Applications of HP.
 
-<h3>Features</h3>
+<h2>Features</h2>
 HousePanel can control most types of things in the SmartThings ecosystem, including:
 <ul>
 <li>switches <li>dimmers <li>momentary buttons <li>contact sensors
@@ -55,7 +59,7 @@ and controlled. Later in this document we will explain how to customize the name
 the number of pages used. The default is 6 pages and each page has a fixed name. Pages can be
 easily renamed from within the web page - we will show how to do this later.
 
-<h3>Requirements - What You Need to Use HousePanel</h3>
+<h2>Requirements - What You Need to Use HousePanel</h2>
 House Panel is a web application written in PHP that is paired with a SmartThings
 SmartApp written in the groovy language. Obviously you will need a SmartThings
 account with owner access. You will also need to have owner access to a web
@@ -68,10 +72,12 @@ my favorite coding editor. You can get a copy from the Oracle website at www.net
 If you do use NetBeans be sure to install the plugin for PHP editing. 
 I also find the color code preview plugin to be useful for picking colors easily.
 
-<h2>Section 1: Server Installation Options and Instructions</h2>
+<h1>Installation</h1>
+
+<h2>Server Options and Instructions</h2>
 
 <h3>Option 1 - A public facing hosted web server</h3>
-<p>This option is perhaps the simplest and provides the most flexibility, but less security and speed than
+This option is perhaps the simplest and provides the most flexibility, but less security and speed than
 the other two options below. To use this option you need to simply create a directory on the server
 that hosts your public-facing web pages, such as "housepanel". For the purposes of this documentation
 we will assume that the directory name is "housepanel". You can use any method you like to do this
@@ -80,7 +86,7 @@ is to set the permissions of that directory to enable write access. How this is 
 what type of server you are using. Most public web servers are Linux and Apache based in which case
 you can use chmod 666 on the directory. Some FTP programs will support this, others won't. You may need
 to use the file browser function of your web hosting service to change the permissions to "666" which means
-the owner, groups, and the world can read and write to the folder.</p>
+the owner, groups, and the world can read and write to the folder.<br/><br/>
 
 <h3>Option 2 - dedicated computer on your LAN</h3>
 This option has great flexibility and speed as well as more security over a public facing web server.
@@ -100,7 +106,7 @@ where you want to install HousePanel. Since this is a local computer you can do 
 methods for your local computer. On a PC this involves right-clicking on the directory and setting
 permissions. But first you will need to create the directory within your web hosting area.
 For example, make a directory called "housepanel" under c:\htdocs on a standard Apache install. I have
-not tested HousePanel on IIS but it should work fine.
+not tested HousePanel on IIS but it should work fine.<br /><br/>
 
 <h3>Option 3 - Raspberry Pi</h3>
 This is by far my favorite and the strongly preferred option. 
@@ -151,7 +157,7 @@ Finally, restart Apache using:
 sudo service apache2 restart
  </pre></blockquote>
 
-<h3>Testing your PHP Web Server</h3>
+<h2>Testing your PHP Web Server</h2>
 Before proceeding I highly recommend that you test your web server
 and confirm that it works with PHP and cUrl. To do that create a simple file with
 just the following in it:<br/>
@@ -178,9 +184,9 @@ If loading this page generates an error, then you your web server was
 not installed correctly and it will need to be addressed before you can proceed.
 
 
-<h1>Section 2: Installing the Application</h1>
+<h2>Installing the Application</h2>
 
-<h2>Step 1 - Install and Configure HousePanel.groovy</h2>
+<h3>Step 1 - Install and Configure HousePanel.groovy</h3>
 Start with installing the HousePanel.groovy file in your SmartThings smartapp IDE repository.
 Unfortunately I was not able to get the IDE install option to work with my account
 so you will have to install this manually. First, go to my GitHub "kewashi" account and
@@ -207,7 +213,7 @@ and GitHub will do all of the work of managing your changes for you as usual.
 The other advantage of that approach is if you make improvements, I would
 appreciate seeing them via a pull request.
 
-<h2>Step 2 - Configure clientinfo.php Authentication File</h2>
+<h3>Step 2 - Configure clientinfo.php Authentication File</h3>
 Before you leave the ST IDE, you will need to 
 enable OAUTH2 in the IDE app settings. To do this, select App Settings
 then turn on OAUTH2 in the options that show on the lower left of the screen.
@@ -216,7 +222,7 @@ This will reveal two long strings of data called <b>CLIENT_ID</b> and
 These values are important and must be copied and saved for use in the
 next step when you are configuring your web server.
 
-<h2>Step 3 - Install PHP Code on Web Server</h2>
+<h3>Step 3 - Install PHP Code on Web Server</h3>
 In this step you will install the PHP application by copying the
 files from the following GitHub into a directory of your choice:
 <blockquote>
@@ -278,7 +284,7 @@ provided in the sample file above should give you a pretty good hint as to what
 these options are for and how they are used.
 
 
-<h2>Step 4 - Set Server Permissions</h2>
+<h3>Step 4 - Set Server Permissions</h3>
 This step ensures that your web server can create and update as needed
 an options file that is generated dynamically when you run the app.
 To do this you will need to either SSH into your server or use a FTP
@@ -295,7 +301,7 @@ command "chmod 666 /var/www/htdocs/housepanel". Replace the directory name
 here with where your Apache stores html files and the name of your install
 directory.
 
-<h2>Step 5 - Final Check</h2>
+<h3>Step 5 - Final Check</h3>
 If you have made it this far, you are ready to do an initial test. Before
 you do, let's review to confirm that you have the following set up. If
 you don't go back to the section noted and complete that step:<br/><br/>
@@ -326,12 +332,11 @@ throughout this guide, that would be:
 If all goes well, HousePanel will launch and display an authentication challenge.
 If this happens, congratulations! You can proceed to the next section on how
 to operate HousePanel. If not, please post in the community form what error
-you are seeing and either I or other users will assist you.
+you are seeing and either I or other users will assist you.<br/>
 
+<h1>Running HousePanel</h1>
 
-<h1>Section 3: Running HousePanel</h1>
-
-<h3>First Time Launch - Authenticating</h3>
+<h2>First Time Launch - Authenticating</h2>
 
 When you first run HP it should look something like:<br/><br/>
 [[TODO: include image]]<br/><br/>
@@ -413,7 +418,7 @@ rooms in a later section by editing the hmoptions.cfg file.
         Music:     "sonos|music|tv|television|alexa|stereo|bose|samsung"
 </pre></blockquote>
 
-<h3>Using HousePanel</h3>
+<h2>Using HousePanel</h2>
 Your default HP page should look something like:<br/><br/>
 
 [[TODO: include image]]<br/><br/>
@@ -426,6 +431,7 @@ display changes INSTANTLY! This is because HP renders all pages in advance
 and organizes them into tabs. When you select a different tab you are just
 telling HP to show that tab that was previously created.<br/><br/>
 
+<h3>Turning Things On and Off</h3>
 While on any page, you can click or tap on any thing tile to change its state.
 For example, clicking on "Kitchen Light" will turn the light off if it is
 on, and will turn it on if it is off. If you click on a closed door, it will open.
@@ -440,7 +446,7 @@ the music tiles. On dimmer tiles when you change the intensity of the light
 the light will always come on too. Dimmer intensity is changed by clicking on
 the bottom green arrows on any dimmer tile.
 
-<h3>Moving Rooms and Things around</h3>
+<h3>Moving Things and Rooms Around</h3>
 One of the most exciting features of HousePanel is the ability to highly
 customize its look and feel. The first level of customization involves
 simply moving existing tiles around on a page. To do this, click and hold
@@ -473,7 +479,186 @@ check to "Rock Waterfall" to the Outside room, and removed the
 motion and door sensors to the right rooms. Finally, I also made a new room
 just for my thermostats. The following section explains how to do that.
 
+<h1>Customizing HousePanel</h1>
+
+<h2>Styling the CSS</h2>
+The most important type of customization is performed by either creating your
+own custom style sheet or editing the provided on in the "skin-housepanel"
+directory. When you unpack or clone the master source files this directory
+will exist underneath the master root location where you installed
+hpanel-server. It is best to keep a local copy of all files to edit and then
+upload them when you are ready to your server. If you are using NetBeans then
+that IDE can handle uploads for you automatically if you set up the project
+files with your FTP username and password. Doing this is beyond the scope of
+this Wiki but you can find instructions in the NetBeans help file. To begin
+customizing open the <span class="filename">housepanel.css</span> file into your
+editor. That file will have many well designed defaults for most types of
+HTML classes and tags that you will find in the displayed webpage. In the
+following sections we define how you would alter these settings.
+
+<h3>Background Images on Tab Pages</h3>
+All tabbed pages inherit the property of the "div.panel" style that is
+defined in the default CSS file. The default should look something like this:<br/>
+<blockquote><pre>
+div.panel {
+    display: inline-block;
+    border: 0px solid #3333cc;
+    padding: 2px;    width: 100%;    margin: auto;
+    position:relative;    background-repeat: no-repeat;
+    background-position: left;
+    box-shadow: 0px 0px 41px rgba(0, 0, 0, 0.50);
+    -moz-box-shadow: 0px 0px 41px rgba(0, 0, 0, 0.50);
+    -webkit-box-shadow: 0px 0px 41px rgba(0, 0, 0, 0.50);
+}
+</pre></blockquote>
+So if you want all pages to by default to be squeezed onto 75% of the page
+you could change "width:100%" to "width:75%".<br/><br/>
+
+Each specific tabbed page is identified by a &lt;div class="panel-name"> style with the name
+"panel-" pre-pended to the name of the page shown on the tab. Case is not
+significant when doing this styling. For example, the Kitchen
+page is tagged with div.panel-kitchen. This is the setting one would alter
+in the CSS file to provide a unique styling for any page with the tab
+named "kitchen". The default styling is defined here:<br/>
+
+<blockquote><pre>
+div.panel-family, div.panel-familyroom {
+    background-image: url('family.jpg');
+}
+div.panel-kitchen, div.panel-dinette {
+    background-image: url('kitchenroom.jpg');
+}
+div.panel-formal, div.panel-living, div.panel-livingroom {
+    background-image: url('formal.jpg');
+}
+div.panel-outside, div.panel-garage {
+    background-image: url('outside.jpg');
+}
+div.panel-office, div.panel-library {
+    background-image: url('office.jpg');
+}
+div.panel-bedroom, div.panel-bedrooms {
+    background-image: url('bedroom.jpg');
+}
+div.panel-music, div.panel-theater, div.panel-entertainment {
+    background-image: url('music.jpg');
+}
+div.panel-thermostats, div.panel-thermostat {
+  background-image: url('thermostat.jpg');
+    </pre></blockquote>
+
+If you want to change the background image just provide your custom image
+and upload it to your server and refer to it in the above section of the CSS.
+
+<h3>Default Thing Styling</h3>
+All things displayed in HousePanel inherit the syling tied to the
+&lt;div class="thing"> tag style. The default should look something like this:<br/>
+
+<blockquote><pre>
+div.thing {
+    display: inline-block;
+    margin: 3px;
+    text-align: center;
+    vertical-align: top;
+    border-top: 0px solid #cccccc; 
+    border-right: 0px solid #cccccc;
+    border-bottom: 0px solid #ffffff; 
+    border-left: 0px solid #ffffff;
+    background-color: rgba(0, 51, 204, 0.6);
+    box-shadow: 2px 2px 7px black;
+    color: #eeeeee;
+    cursor: default;
+    width: 120px; 
+    height: 160px;
+}    
+</pre></blockquote>
+If you want all tiles displayed to be a different size or have a different border
+color, this is where you would specify your custom information.
+
+<h3>Specific Thing Type Styling</h3>
+Any given thing has a known thing type and each type can be styled distinctly.
+This is done by providing styling information tied to the
+&lt;div class="thingtype"> tag, where thingtype is one of the recognized types
+of things that HousePanel supports. For example, if you wanted to make all
+things of type "switch" look a certain way, you would style the following block:<br/>
+<blockquote><pre>
+div.switch {
+    width: 118px;
+    height: 112px;
+}    
+</pre></blockquote>
+
+This would just style the switch portion of the tile. Each tile also has
+a title and potentially other elements. The entire tile can be styled by
+referencing "div.thing.switch-thing". This approach will take priority over
+anything you provided previously to "div.thing" described above, but only
+for switch things. For example, let's say you wanted to put a photo of your
+cat into all switch things, you could do that by doing something like:
+<blockquote><pre>
+div.thing.switch-thing {
+  background-image: url('mycat.jpg');
+</pre></blockquote>
+
+<h3>Styling Things Based on State</h3>
+Things in HousePanel that can be clicked upon typically also change state.
+The current state of all such things is available to be used to provide
+state based styling. The most common example of this is a switch, which changes
+the styling "div" to include "on" or "off" based on whether the switch is
+on or off in state. Using this one can provide a unique image or unique color
+styling based on whether the switch is on or off. The default CSS uses this
+to style "on" switches to use a bright light bulb, and "off" switches to use
+a dim light bulb. The pertinent lines in the default CSS file are here:
+
+<blockquote><pre>
+div.switch.on, div.switch.light.on, div.switchlevel.on, div.bulb.on, div.light.on {
+    background-image: url('bulbon.png');
+}
+div.switch.off, div.switch.light.off, div.switchlevel.off, div.bulb.off, div.light.off {
+    background-image: url('bulboff.png');
+}
+</pre></blockquote>
+
+Notice that this styling applies to switches, dimmers, bulbs, and lights.
+Any image styling provided in the div.switch section will be overridden by this.
+This same concept applies to open and closed doors, momentary buttons that are
+pushed, and locked and unlocked locks. Other single word states provided by
+the SmartThings system will be available to use for styling.
+
+<h3>Thermostat, Music, Weather, and other Complex Formatting</h3>
+The principles and concepts described above apply equally well to thermostats
+and music thing tiles. The difference is that these tile types involve
+more complex elements. The important thing to note is that each individual
+element can be styled individually or all of them can be styled using the master
+div information that wraps around the entire tile. For thermostats, the 
+master div information is tagged with div.thing.thermostat-thing 
+following a similar pattern as the simpler tiles. Same applies to all complex
+tiles. The following styling from the default file presents the temperature
+reading inside of a blue-green circle. This can be changed to whatever you prefer.
+
+<blockquote><pre>
+div.thermostat.temperature {
+    display: inline-block;
+    width: 118px;
+    background-color: #006666;
+    color: #ffffee;
+    border: 2px solid white;
+    box-shadow: 5px 4px 15px black;
+    cursor: default;
+    text-align: center;
+    height: 50px !important;
+    width: 50px;
+    padding: 4px 3px 0 3px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 45px;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+}
+</pre></blockquote>
 
 
+</div>
 </body>
 </html>
