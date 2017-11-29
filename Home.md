@@ -1,17 +1,10 @@
 <html>
-    <head>
-        <title>House Panel Wiki</title>
-        <link rel="stylesheet" type="text/css" href="doc.css">        
-    </head>
-
-    <body>
-<div class="center">
-    <h1>House Panel</h1>
-    <p>House Panel web service PHP application for SmartThings<br/>
+<body>
+<h1>House Panel</h1>
+<p>House Panel web service PHP application for SmartThings<br/>
 <i>author: Ken Washington  (c) 2017</i></p>
-</div>
 
-        <div>
+<div>
 <h1>Introduction</h1>
 House Panel (HP) is the highly customizable SmartThings web application for accessing and
 controlling a SmartThings equipped smart home from a Tablet, Computer, or even Smart Phone.
@@ -657,7 +650,6 @@ div.thermostat.temperature {
     -moz-border-radius: 50%;
 }
 </pre></blockquote>
-
 
 </div>
 </body>
