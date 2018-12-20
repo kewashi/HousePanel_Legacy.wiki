@@ -2,6 +2,7 @@
 <p>House Panel Open Source Web App for SmartThings<br/>
 <i>Ken Washington (@kewashi)  (c) 2017</i></p>
 <i>Version 1.75 as of August 7, 2018</i>
+<br/><br/>
 This wiki is out of date. Current up to date documentation is being maintained on the integrated github webpage located here:
 
 <a href=“https://kewashi.github.io/HousePanel/“>https://kewashi.github.io/HousePanel/</a>
